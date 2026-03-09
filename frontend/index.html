@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Assistant | B.Tech Student Career Guide</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="static/css/styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container">
+            <a class="navbar-brand" href="#">
+                <i class="bi bi-briefcase-fill me-2"></i>
+                AI Career Assistant
+            </a>
+            <span class="navbar-text text-white">
+                For B.Tech Students
+            </span>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container my-5">
+        <div class="row">
+            <div class="col-lg-8 mx-auto">
+                
+                <!-- Header Section -->
+                <div class="text-center mb-5">
+                    <h1 class="display-5 fw-bold">Discover Your Tech Career Path</h1>
+                    <p class="lead text-muted">
+                        Get personalized career guidance powered by AI. 
+                        Tell us about your skills and goals, and receive a tailored 3-6 month action plan.
+                    </p>
+                </div>
+
+                <!-- Input Form Card -->
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white py-3">
+                        <h5 class="mb-0">
+                            <i class="bi bi-person-circle me-2 text-primary"></i>
+                            Your Profile
+                        </h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <form id="careerForm">
+                            
+                            <!-- Year of Study -->
+                            <div class="mb-3">
+                                <label for="year" class="form-label fw-semibold">
+                                    Year of Study <span class="text-danger">*</span>
+                                </label>
+                                <select class="form-select" id="year" required>
+                                    <option value="" selected disabled>Select your year</option>
+                                    <option value="1st Year">1st Year</option>
+                                    <option value="2nd Year">2nd Year</option>
+                                    <option value="3rd Year">3rd Year</option>
+                                    <option value="4th Year">4th Year</option>
+                                    <option value="Final Year">Final Year</option>
+                                    <option value="Recent Graduate">Recent Graduate</option>
+                                </select>
+                                <div class="form-text">This helps us tailor advice to your academic stage.</div>
+                            </div>
+
+                            <!-- CGPA -->
+                            <div class="mb-3">
+                                <label for="cgpa" class="form-label fw-semibold">
+                                    CGPA / Marks Range <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" class="form-control" id="cgpa" 
+                                       placeholder="e.g., 8.5 or 7.0-7.5" required>
+                                <div class="form-text">Be honest - this helps us suggest realistic paths.</div>
+                            </div>
+
+                            <!-- Current Skills -->
+                            <div class="mb-3">
+                                <label for="skills" class="form-label fw-semibold">
+                                    Current Technical Skills <span class="text-danger">*</span>
+                                </label>
+                                <textarea class="form-control" id="skills" rows="3" 
+                                          placeholder="e.g., Python, HTML, CSS, basic JavaScript, SQL, C++" required></textarea>
+                                <div class="form-text">List languages, frameworks, tools you know (even basics count).</div>
+                            </div>
+
+                            <!-- Interests -->
+                            <div class="mb-3">
+                                <label for="interests" class="form-label fw-semibold">
+                                    Career Interests <span class="text-danger">*</span>
+                                </label>
+                                <textarea class="form-control" id="interests" rows="2" 
+                                          placeholder="e.g., web development, AI/ML, cybersecurity, data science, mobile apps" required></textarea>
+                                <div class="form-text">What domains excite you? What would you enjoy working on?</div>
+                            </div>
+
+                            <!-- Target Location/Type -->
+                            <div class="mb-4">
+                                <label for="location" class="form-label fw-semibold">
+                                    Target Job Type / Location <span class="text-danger">*</span>
+                                </label>
+                                <input type="text" class="form-control" id="location" 
+                                       placeholder="e.g., Bangalore, remote, product-based companies, startups" required>
+                                <div class="form-text">City preference, remote/hybrid, company type (product/service/startup).</div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="d-grid">
+                                <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+                                    <i class="bi bi-magic me-2"></i>
+                                    Generate My Career Plan
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- Loading Spinner (hidden by default) -->
+                <div id="loadingSection" class="text-center my-5 d-none">
+                    <div class="spinner-border text-primary" role="status" style="width: 3rem; height: 3rem;">
+                        <span class="visually-hidden">Loading...</span>
+                    </div>
+                    <p class="mt-3 text-muted">Analyzing your profile and generating career recommendations...</p>
+                    <p class="text-muted small">This may take 10-30 seconds</p>
+                </div>
+
+                <!-- Error Alert (hidden by default) -->
+                <div id="errorSection" class="alert alert-danger my-4 d-none" role="alert">
+                    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                    <span id="errorMessage">Something went wrong. Please try again.</span>
+                </div>
+
+                <!-- Results Section (hidden by default) -->
+                <div id="resultsSection" class="d-none">
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <h3 class="mb-0">
+                            <i class="bi bi-stars me-2 text-warning"></i>
+                            Your Personalized Career Plan
+                        </h3>
+                        <button class="btn btn-outline-secondary btn-sm" onclick="window.print()">
+                            <i class="bi bi-printer me-1"></i>
+                            Print
+                        </button>
+                    </div>
+                    
+                    <div class="card shadow-sm">
+                        <div class="card-body p-4">
+                            <div id="careerPlanContent">
+                                <!-- Career plan content will be inserted here -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- New Plan Button -->
+                    <div class="text-center mt-4">
+                        <button class="btn btn-outline-primary" id="newPlanBtn">
+                            <i class="bi bi-arrow-clockwise me-2"></i>
+                            Generate Another Plan
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-light py-4 mt-5">
+        <div class="container text-center text-muted">
+            <p class="mb-0">
+                <small>
+                    AI Career Assistant | Built for B.Tech Students in India
+                    <br>
+                    <span class="text-muted">Powered by AI | FastAPI Backend | Bootstrap Frontend</span>
+                </small>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <!-- Application JS -->
+    <script src="static/js/app.js"></script>
+</body>
+</html>

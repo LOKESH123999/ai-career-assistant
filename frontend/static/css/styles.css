@@ -1,0 +1,177 @@
+/* Custom Styles for AI Career Assistant */
+
+:root {
+    --primary-color: #0d6efd;
+    --secondary-color: #6c757d;
+    --success-color: #198754;
+    --warning-color: #ffc107;
+    --light-bg: #f8f9fa;
+    --card-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+/* General Styles */
+body {
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background-color: var(--light-bg);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Card Enhancements */
+.card {
+    border: none;
+    border-radius: 0.75rem;
+}
+
+.card-header {
+    border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+    border-radius: 0.75rem 0.75rem 0 0 !important;
+}
+
+.card.shadow-sm {
+    box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+}
+
+/* Form Enhancements */
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.15);
+}
+
+.form-label {
+    color: #333;
+}
+
+/* Button Styles */
+.btn-primary {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #0b5ed7 100%);
+    border: none;
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.3);
+}
+
+/* Loading Animation */
+.spinner-border {
+    animation-duration: 1.5s;
+}
+
+/* Career Plan Display Styles */
+#careerPlanContent {
+    line-height: 1.7;
+}
+
+#careerPlanContent h4 {
+    color: var(--primary-color);
+    margin-top: 1.5rem;
+    margin-bottom: 0.75rem;
+    font-weight: 600;
+}
+
+#careerPlanContent h4:first-child {
+    margin-top: 0;
+}
+
+#careerPlanContent strong {
+    color: #333;
+    font-weight: 600;
+}
+
+#careerPlanContent ul {
+    padding-left: 1.5rem;
+    margin-bottom: 1rem;
+}
+
+#careerPlanContent li {
+    margin-bottom: 0.5rem;
+}
+
+#careerPlanContent p {
+    margin-bottom: 1rem;
+}
+
+/* Section Divider */
+#careerPlanContent hr {
+    margin: 2rem 0;
+    border-top: 2px solid #e9ecef;
+}
+
+/* Career Path Headers */
+#careerPlanContent h5 {
+    color: var(--success-color);
+    font-weight: 600;
+    margin-top: 1.25rem;
+    margin-bottom: 0.5rem;
+}
+
+/* Print Styles */
+@media print {
+    .navbar,
+    footer,
+    #careerForm,
+    #submitBtn,
+    #newPlanBtn {
+        display: none !important;
+    }
+    
+    #resultsSection {
+        display: block !important;
+    }
+    
+    .card {
+        border: 1px solid #ddd;
+        box-shadow: none !important;
+    }
+    
+    body {
+        background: white;
+    }
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    .display-5 {
+        font-size: 1.75rem;
+    }
+    
+    .lead {
+        font-size: 1rem;
+    }
+    
+    .container {
+        padding-left: 1rem;
+        padding-right: 1rem;
+    }
+}
+
+/* Animation for Results */
+#resultsSection {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Form Validation Styles */
+.form-control.is-invalid {
+    border-color: #dc3545;
+    background-image: none;
+}
+
+.form-control.is-valid {
+    border-color: #198754;
+    background-image: none;
+}
