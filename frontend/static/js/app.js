@@ -7,7 +7,7 @@
 // Configuration
 // For local development: http://localhost:8000
 // For production (after Render deployment): https://your-backend-name.onrender.com
-const API_BASE_URL = 'http://localhost:8000';
+const API_BASE_URL = const API_URL = 'https://ai-career-assistant-production-d040.up.railway.app';
 const API_ENDPOINT = `${API_BASE_URL}/api/career-plan`;
 
 // DOM Elements
